@@ -18,4 +18,4 @@ const envSchema = z.object({
 
 export const env = envSchema.parse(process.env);
 
-export const allowedWebOrigins = [env.WEB_ORIGIN, ...(env.WEB_ORIGINS?.split(',').map((origin) => origin.trim()) ?? [])].filter(Boolean);
+export const allowedWebOrigins = ['https://drain-watch-two.vercel.app', env.WEB_ORIGIN, ...(env.WEB_ORIGINS?.split(',').map((origin) => origin.trim()) ?? [])].filter(Boolean);

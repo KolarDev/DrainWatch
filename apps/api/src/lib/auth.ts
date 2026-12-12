@@ -7,8 +7,9 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
-  trustedOrigins: [env.WEB_ORIGIN],
-  emailAndPassword: { enabled: true },
+  trustedOrigins: ['https://drain-watch-two.vercel.app', env.WEB_ORIGIN, ...(env.WEB_ORIGINS?.split(',').map((origin) => origin.trim()) ?? [])],
+  emailAndPassword: { enabled: true, requireEmailVerification: false, autoSignIn: true },
+  advanced: { useSecureCookies: env.NODE_ENV === 'production' },
   user: {
     additionalFields: {
       role: { type: 'string', defaultValue: 'RESIDENT', input: false },
