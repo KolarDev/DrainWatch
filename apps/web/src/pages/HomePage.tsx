@@ -1,199 +1,27 @@
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { incidentApi } from '../services/incidentApi';
-import { opportunityApi } from '../services/opportunityApi';
-import { impactApi } from '../services/impactApi';
-import { useAuthStore } from '../store/authStore';
-import { OSMMap } from '../components/features/OSMMap';
-import { IncidentCard } from '../components/features/IncidentCard';
-import { OpportunityCard } from '../components/features/OpportunityCard';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { EmptyState, ErrorNotice, LoadingState } from '../components/ui/PageStates';
+
+const workflow = [
+  ['01 / REPORT', 'Residents document what they see', 'A location, photograph and clear description turn a local concern into a structured record.'],
+  ['02 / VERIFY', 'Coordinators establish what is real', 'Evidence is reviewed, incidents are prioritised and response becomes accountable.'],
+  ['03 / CONNECT', 'Verified waste becomes an opportunity', 'Eligible incidents are matched with approved recovery and cleanup organisations.'],
+  ['04 / RECOVER', 'Agencies collect and document materials', 'Teams carry out the work, submit evidence and record what was recovered.'],
+  ['05 / RESTORE', 'Impact is confirmed', 'Verified interventions become trusted environmental records communities can follow.'],
+];
+const stakeholders = [
+  ['Residents', 'Report problems and follow the response.', 'A clear voice and visibility after submitting a report.'],
+  ['Coordinators', 'Verify incidents and organise action.', 'Reliable evidence, priorities and measurable outcomes.'],
+  ['Recovery agencies', 'Discover work and recover materials.', 'A structured pipeline of credible environmental opportunities.'],
+  ['Cleanup organisations', 'Restore spaces and document activity.', 'A shared record of work completed and value created.'],
+];
 
 export function HomePage() {
-  const user = useAuthStore((state) => state.user);
-  const incidents = useQuery({
-    queryKey: ['incidents', 'public'],
-    queryFn: incidentApi.list,
-  });
-  const opportunities = useQuery({
-    queryKey: ['opportunities', 'public'],
-    queryFn: opportunityApi.list,
-  });
-  const impact = useQuery({ queryKey: ['impact'], queryFn: impactApi.summary });
-  const reports = incidents.data || [];
-  const publicWork = (opportunities.data || []).filter((item) =>
-    ['Published', 'Completed'].includes(item.status),
-  );
-  return (
-    <>
-      <section className="hero-section">
-        <div className="content-wrap hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">Community environmental intelligence</span>
-            <h1>
-              Cleaner drains.
-              <br />
-              Stronger <em>communities.</em>
-            </h1>
-            <p>
-              Report local flooding, blocked drains, and illegal dumping. Help coordinate cleanups
-              and follow the recovery that comes after.
-            </p>
-            <div className="hero-actions">
-              <Link
-                className="button button-primary button-large"
-                to={user?.role === 'Resident' ? '/report' : user ? '/workspace' : '/login'}
-              >
-                Report an issue <span aria-hidden="true">↗</span>
-              </Link>
-              <a className="button button-secondary button-large" href="#activity">
-                Explore activity
-              </a>
-            </div>
-            <div className="trust-line">
-              <i /> Community reports · Verified recovery · Measurable change
-            </div>
-          </div>
-          <div className="hero-map">
-            <div className="map-card-heading">
-              <div>
-                <span className="eyebrow">Around your community</span>
-                <h2>Live activity map</h2>
-              </div>
-              <span className="live-dot">LIVE DATA</span>
-            </div>
-            <OSMMap
-              incidents={reports}
-              opportunities={(opportunities.data || []).filter((item) =>
-                ['Published', 'Completed'].includes(item.status),
-              )}
-            />
-            {(incidents.isLoading || opportunities.isLoading) && (
-              <LoadingState label="Loading community activity…" />
-            )}
-            {incidents.isError && (
-              <ErrorNotice>
-                Incident markers are unavailable. The base map is still available.
-              </ErrorNotice>
-            )}
-            {opportunities.isError && (
-              <ErrorNotice>
-                Recovery markers are unavailable. The base map is still available.
-              </ErrorNotice>
-            )}
-            <div className="hero-map-stats">
-              <span>
-                <strong>{impact.data?.totalIncidents ?? '—'}</strong>reports
-              </span>
-              <span>
-                <strong>{impact.data?.completedCleanups ?? '—'}</strong>verified cleanups
-              </span>
-              <span>
-                <strong>
-                  {(impact.data?.recoveredMaterials ?? [])
-                    .reduce((sum, item) => sum + item.quantity, 0)
-                    .toLocaleString()}
-                </strong>
-                units recovered
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section-block" id="activity">
-        <div className="content-wrap">
-          <SectionHeading eyebrow="Local action, in motion" title="See what’s happening">
-            Reports and recovery work shared by the community.
-          </SectionHeading>
-          <div className="activity-grid">
-            <div>
-              <div className="section-row">
-                <h3>Recent reports</h3>
-                <Link className="text-link" to="/report">
-                  Report an issue →
-                </Link>
-              </div>
-              {incidents.isLoading ? (
-                <LoadingState />
-              ) : incidents.isError ? (
-                <ErrorNotice>{incidents.error.message}</ErrorNotice>
-              ) : reports.length ? (
-                <div className="record-grid">
-                  {reports.slice(0, 4).map((incident) => (
-                    <IncidentCard key={incident.id} incident={incident} />
-                  ))}
-                </div>
-              ) : (
-                <EmptyState title="No community reports yet">
-                  Be the first to share an environmental issue.
-                </EmptyState>
-              )}
-            </div>
-            <div>
-              <div className="section-row">
-                <h3>Recovery opportunities</h3>
-                <Link className="text-link" to="/impact">
-                  View impact →
-                </Link>
-              </div>
-              {opportunities.isLoading ? (
-                <LoadingState />
-              ) : opportunities.isError ? (
-                <ErrorNotice>{opportunities.error.message}</ErrorNotice>
-              ) : publicWork.length ? (
-                <div className="stack-list">
-                  {publicWork.slice(0, 3).map((opportunity) => (
-                    <OpportunityCard key={opportunity.id} opportunity={opportunity} />
-                  ))}
-                </div>
-              ) : (
-                <EmptyState title="No public recovery work yet">
-                  Published opportunities will appear here.
-                </EmptyState>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="workflow-band">
-        <div className="content-wrap">
-          <SectionHeading
-            eyebrow="From report to recovery"
-            title="A clear path from concern to cleanup."
-          />
-          <div className="workflow-grid">
-            {[
-              [
-                '01 / REPORT',
-                'Share what you see',
-                'Submit a location and description of the environmental issue.',
-              ],
-              [
-                '02 / REVIEW',
-                'Coordinators verify',
-                'Local teams review reports and identify priority sites.',
-              ],
-              [
-                '03 / RECOVER',
-                'Partners take action',
-                'Approved recovery agencies carry out cleanup work.',
-              ],
-              [
-                '04 / RESTORE',
-                'Impact is confirmed',
-                'Coordinators verify evidence before recovery is counted.',
-              ],
-            ].map(([step, title, detail]) => (
-              <article key={step} className="workflow-step">
-                <b>{step}</b>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <>
+    <section className="hero-section landing-hero"><div className="content-wrap hero-grid"><div className="hero-copy"><span className="eyebrow">Community environmental intelligence</span><h1>From blocked drains to <em>verified recovery.</em></h1><p>DrainWatch connects the people who see environmental problems with the teams who can verify, resolve and recover value from them.</p><div className="hero-actions"><Link className="button button-primary button-large" to="/login">Report an issue <span aria-hidden="true">→</span></Link><a className="button button-secondary button-large" href="#how-it-works">See how it works</a></div><div className="trust-line"><i /> Report · Recover · Restore</div></div><div className="landing-visual"><div className="visual-label">THE DRAINWATCH LOOP</div><div className="loop-visual"><div className="loop-node node-report">REPORT<span>Resident evidence</span></div><div className="loop-node node-verify">VERIFY<span>Coordinator review</span></div><div className="loop-node node-recover">RECOVER<span>Agency action</span></div><div className="loop-node node-restore">RESTORE<span>Verified impact</span></div></div><p className="visual-caption">One connected record from the first observation to the final outcome.</p></div></div></section>
+    <section className="section-block story-section"><div className="content-wrap"><SectionHeading eyebrow="The problem" title="Environmental problems are visible. The response is not.">Reports get lost in informal channels, cleanups happen without a shared record, and recovered materials rarely make it into the story.</SectionHeading><div className="comparison-grid"><article className="comparison-card comparison-muted"><span className="eyebrow">Disconnected response</span><h3>See it. Share it. Lose track.</h3><ul><li>Informal reports are difficult to follow.</li><li>Response teams work from fragmented information.</li><li>Recovery organisations cannot see eligible work.</li><li>Outcomes are rarely verified.</li></ul></article><article className="comparison-card comparison-bright"><span className="eyebrow">DrainWatch approach</span><h3>Report it. Connect it. Prove it.</h3><ul><li>Structured community reporting.</li><li>Coordinator-reviewed incidents.</li><li>Recovery opportunities for approved partners.</li><li>Evidence-backed environmental impact.</li></ul></article></div></div></section>
+    <section className="workflow-band" id="how-it-works"><div className="content-wrap"><SectionHeading eyebrow="The complete product workflow" title="A clear path from concern to cleanup.">DrainWatch is designed around the handoffs that make environmental action work.</SectionHeading><div className="workflow-grid landing-workflow">{workflow.map(([step, title, detail]) => <article className="workflow-step" key={step}><b>{step}</b><h3>{title}</h3><p>{detail}</p></article>)}</div></div></section>
+    <section className="section-block"><div className="content-wrap"><SectionHeading eyebrow="Who makes it work" title="One platform, four roles.">Every participant contributes a different piece of the environmental response.</SectionHeading><div className="stakeholder-grid">{stakeholders.map(([name, role, benefit], index) => <article className="stakeholder-card" key={name}><span className="stakeholder-number">0{index + 1}</span><h3>{name}</h3><strong>{role}</strong><p>{benefit}</p></article>)}</div></div></section>
+    <section className="section-block recovery-story"><div className="content-wrap"><div className="recovery-panel"><div><span className="eyebrow">The recovery model</span><h2>Waste does not stop at collection.</h2><p>DrainWatch links environmental response to the circular economy, so a verified cleanup can also become a record of materials recovered for reuse or recycling.</p></div><div className="material-flow">{['Waste identified', 'Collected', 'Sorted', 'Recovered', 'Reused'].map((item, index) => <div className="material-step" key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong>{index < 4 && <i>→</i>}</div>)}</div></div></div></section>
+    <section className="section-block pitch-end"><div className="content-wrap"><SectionHeading eyebrow="Built for accountable action" title="A report is only the beginning.">DrainWatch helps communities turn environmental visibility into coordinated work, recovered materials and trusted evidence of change.</SectionHeading><Link className="button button-primary button-large" to="/login">Join the response →</Link></div></section>
+  </>;
 }

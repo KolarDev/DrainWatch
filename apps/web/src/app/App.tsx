@@ -44,7 +44,10 @@ export function App() {
   const setSession = useAuthStore((state) => state.setSession);
   const clearSession = useAuthStore((state) => state.clearSession);
   const setHydrated = useAuthStore((state) => state.setHydrated);
-  useEffect(() => { authApi.session().then((result) => { if (result.user) setSession('', result.user); else clearSession(); }).catch(() => clearSession()).finally(() => setHydrated(true)); }, [clearSession, setHydrated, setSession]);
+  useEffect(() => {
+    if (window.location.pathname === '/') { setHydrated(true); return; }
+    authApi.session().then((result) => { if (result.user) setSession('', result.user); else clearSession(); }).catch(() => clearSession()).finally(() => setHydrated(true));
+  }, [clearSession, setHydrated, setSession]);
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>

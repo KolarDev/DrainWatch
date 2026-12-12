@@ -1,167 +1,181 @@
-# DrainWatch — Complete Remaining Application Features
+## CRITICAL: The Landing Page Must Pitch and Demonstrate the Entire Product
 
-Read the root `agent.md` and inspect the current codebase before making changes.
+The landing page is not merely a marketing homepage. It must function as a complete visual product presentation for DrainWatch.
 
-The core backend endpoints, frontend integration and map implementation have already been worked on. This phase focuses on completing authentication UX, uploads and notifications.
+Assume a hackathon judge, potential partner, environmental organisation or investor visits the website without anyone explaining the product.
 
-Do not rebuild existing functionality. Preserve the current architecture, frontend design and working integrations.
+By the time they finish scrolling, they should understand the problem, the solution, the workflow, the stakeholders, the recovery model and the expected impact without needing to log in or visit the application's internal dashboards.
 
-## 1. Authentication and sessions
+### 1. Tell a complete visual story
 
-Complete the Better Auth integration.
+Do not create a page consisting of many generic text sections, headings and cards.
 
-**Signup**
-- Keep registration extremely simple.
-- Require only email and password.
-- Do not request names, phone numbers or additional profile information during signup.
-- Every public signup must receive the `RESIDENT` role by default.
-- Never allow public users to register as ADMIN or COORDINATOR.
-- Keep email uniqueness enforced.
-- Do not introduce a password recovery or reset workflow.
+Use a deliberate combination of:
+- Authentic real-world photographs.
+- Visual diagrams.
+- Process illustrations.
+- Before-and-after comparisons.
+- Infographics.
+- Annotated interface-style mockups.
+- Workflow visualisations.
+- Statistics and explanatory captions.
+- Clear visual relationships between each stage.
 
-**Login**
-- Support email and password.
-- Display useful validation and authentication errors.
-- Ensure successful login updates the frontend authentication state.
+Every major section should communicate something visually, not just through paragraphs.
 
-**Session hydration**
-- On application startup or page refresh, retrieve the current Better Auth session.
-- Restore the authenticated user and role.
-- Prevent protected pages from rendering incorrectly while session hydration is in progress.
-- Handle expired or invalid sessions gracefully.
-- Ensure role-based navigation reflects the authenticated user's actual role.
+### 2. Demonstrate how DrainWatch actually works
 
-**Logout**
-- Implement a functional logout action.
-- Call Better Auth's sign-out endpoint.
-- Clear frontend authentication state and cached user-specific data.
-- Redirect the user appropriately.
-- Ensure protected routes cannot remain accessible after logout.
+Create a dedicated visual product walkthrough showing the complete lifecycle:
 
-Remove unnecessary signup fields and obsolete authentication flows.
+**REPORT → VERIFY → CONNECT → RECOVER → RESTORE**
 
-## 2. Cloudflare R2 file uploads
+Explain each stage with a combination of real photography, custom diagrams and illustrative interface mockups.
 
-Cloudflare R2 has already been configured by the project owner.
+For example:
 
-Implement a clean, production-conscious upload service using R2's S3-compatible API.
+**REPORT**
+Show a resident encountering a blocked drainage channel, taking a photograph and submitting an environmental report with its location.
 
-Requirements:
+**VERIFY**
+Show a coordinator reviewing the report, examining the evidence and verifying the incident.
 
-- Use the AWS S3 SDK compatible with Cloudflare R2.
-- Read credentials and configuration from backend environment variables.
-- Never expose R2 secret credentials to the frontend.
-- All uploaded object keys MUST begin with `drainwatch/`.
-- Organise files into sensible subfolders, such as:
-  - `drainwatch/incidents/`
-  - `drainwatch/evidence/`
-  - `drainwatch/profiles/`
-- Generate unique object names. Do not rely on user-provided filenames for object keys.
-- Validate MIME types, file extensions and file sizes on the backend.
-- Support the image formats required by incident reports and cleanup evidence.
-- Use presigned uploads where appropriate to avoid unnecessarily routing large files through the Express server.
-- Validate upload requests and ownership.
-- Save the resulting file URL or object key in the relevant database records.
-- Handle failed uploads, expired upload URLs and incomplete submissions gracefully.
-- Do not claim an upload succeeded until the relevant upload confirmation has been received.
+**CONNECT**
+Show how an eligible verified incident becomes a recovery opportunity that approved agencies can discover.
 
-Use the appropriate R2 configuration:
-- Account ID or configured R2 endpoint.
-- Access key ID.
-- Secret access key.
-- Bucket name.
-- Public URL or custom domain if configured.
+**RECOVER**
+Show a recycling or cleanup agency accepting the opportunity, organising cleanup and documenting recovered materials.
 
-If any R2 environment value is missing, provide a clear configuration error. Do not invent credentials or hardcode values.
+**RESTORE**
+Show the coordinator verifying completion and the resulting environmental records being reflected in impact reporting.
 
-The upload implementation should be reusable across incident photos, cleanup evidence and other supported image uploads.
+Make the relationships between the people, actions and information clear.
 
-## 3. In-app notifications
+### 3. Explain the different stakeholders
 
-Implement the notification functionality required by the existing product workflow.
+Use a visual section to introduce the four main stakeholder groups:
 
-Notifications should cover relevant events, including:
+- Residents: report problems and follow their reports.
+- Environmental coordinators: verify reports, organise responses and confirm completed work.
+- Recycling agencies: discover opportunities, accept assignments and recover materials.
+- Cleanup organisations: participate in environmental restoration and document their activities.
 
-- Resident incident submission and status changes.
-- Coordinator verification or rejection.
-- Agency approval or rejection.
-- New recovery opportunities relevant to agencies.
-- Agency acceptance and assignment updates.
-- Cleanup completion submissions.
-- Coordinator verification or rejection of cleanup completion.
+Explain what each stakeholder contributes and what they gain from participating.
 
-Implement:
-- Notification database model if one does not already exist.
-- Notification creation through relevant backend workflows.
-- Authenticated notification listing.
-- Unread notification count.
-- Mark one notification as read.
-- Mark all notifications as read.
-- Appropriate frontend notification UI.
+### 4. Visually explain the circular economy
 
-Users must only access their own notifications.
+This is a major differentiator of DrainWatch.
 
-Avoid sending email or SMS notifications in this phase.
+Make it clear that the platform does not stop at reporting pollution or organising cleanup.
 
-## 4. Frontend integration
+Explain the transformation:
 
-Connect the existing UI to these implementations.
+Environmental waste → Identification → Collection → Sorting → Material recovery → Reuse or recycling.
 
-- Simplify signup to email and password.
-- Finish login and session hydration.
-- Add functional logout to the appropriate navigation/dashboard interfaces.
-- Connect incident photo uploads to R2.
-- Connect cleanup evidence uploads to R2.
-- Display upload progress and useful error messages.
-- Add notification indicators and notification listing.
-- Add loading, empty and error states.
+Use real photographs of waste collection, sorting and recycling to explain this process.
 
-Preserve the existing UI design and responsive behaviour.
+Show how environmental response and waste recovery become connected through DrainWatch.
 
-## 5. Code quality and security review
+### 5. Include a visual problem-versus-solution comparison
 
-Review the implementation rather than merely adding code.
+Create an impactful section comparing the disconnected traditional approach with the coordinated DrainWatch approach.
 
-Check:
-- Better Auth integration and session handling.
-- Role assignment and privilege escalation prevention.
-- Protected backend routes.
-- R2 credential security.
-- Upload validation and access permissions.
-- Unique object naming and the mandatory `drainwatch/` prefix.
-- Notification ownership and access control.
-- Error handling and frontend state consistency.
-- Duplicate or unnecessary code.
+Traditional approach:
+- Problems are reported informally.
+- Reports are difficult to track.
+- Environmental response is fragmented.
+- Cleanup opportunities are disconnected from recycling organisations.
+- Recovered materials and environmental outcomes are poorly documented.
 
-Keep the existing Express, Better Auth, Prisma and React architecture. Avoid unnecessary abstractions.
+DrainWatch:
+- Structured community reporting.
+- Verified environmental incidents.
+- Coordinated response.
+- Connected recovery opportunities.
+- Documented cleanup and verified impact.
 
-## 6. Testing and final report
+Make this comparison visual and immediately understandable.
 
-Run available TypeScript checks, builds and tests.
+### 6. Show product concepts without requiring live application access
 
-Test the following where possible:
-- Signup using only email and password.
-- Login and session restoration after refresh.
-- Logout and protected-route access after logout.
-- Public registration cannot grant privileged roles.
-- R2 upload configuration and upload flow.
-- Every uploaded object key starts with `drainwatch/`.
-- Invalid file types and oversized files are rejected.
-- Users cannot access other users' notifications.
-- Notification creation and read operations work.
+You may create static, locally rendered product-interface demonstrations to explain how DrainWatch works.
 
-Do not implement seed accounts. Do not spend this phase troubleshooting Docker or PostgreSQL availability.
+Examples:
+- An incident reporting interface mockup.
+- A coordinator verification workflow.
+- A recovery opportunity preview.
+- An agency assignment interface.
+- A cleanup completion and recovered-material record.
+- An environmental impact dashboard concept.
 
-If database availability blocks runtime testing, still complete the code and report precisely what remains unverified.
+These are explanatory visual demonstrations, not live application features.
 
-At completion, provide:
-1. Authentication changes.
-2. Signup and logout behaviour.
-3. R2 upload architecture and folder structure.
-4. Required R2 environment variables.
-5. Notification endpoints and frontend integration.
-6. Files changed.
-7. Tests and checks performed.
-8. Remaining blockers.
+Do not create fake interactive functionality or pretend that static mockups are connected to the backend.
 
-The objective is a simple, functional authentication experience, reliable R2 uploads and working in-app notifications without unnecessary features.
+Use the actual application's existing design language so the demonstrations resemble the real product.
+
+### 7. Use meaningful visual storytelling
+
+Use real photographs for real-world environmental conditions and activities.
+
+Use custom diagrams and UI illustrations for product workflows and system explanations.
+
+Do not use AI-generated images as substitutes for real documentary photographs.
+
+Do not use generic stock photographs that have no meaningful relationship to the section.
+
+Prefer Nigerian and African environmental contexts wherever credible photographs are available.
+
+### 8. Landing page must be completely independent
+
+This requirement is absolute:
+
+- No live map.
+- No Leaflet initialization.
+- No map tiles.
+- No API requests.
+- No database queries.
+- No live impact metrics.
+- No backend-dependent content.
+- No hidden requests to application endpoints.
+
+All landing page content, statistics, explanatory diagrams and demonstrations must be locally defined and rendered.
+
+The landing page must load and communicate the product even if the backend is completely offline.
+
+Do not remove or break the actual application's internal maps, dashboards or real API integrations.
+
+### 9. Make the presentation suitable for a hackathon pitch
+
+The page should answer the questions a judge would naturally ask:
+
+1. What problem are you solving?
+2. Who experiences this problem?
+3. Why does it matter?
+4. Why are current approaches insufficient?
+5. What exactly does DrainWatch do?
+6. How does the product work?
+7. Who participates in the process?
+8. How does waste recovery happen?
+9. How is impact verified and measured?
+10. Why can this approach create meaningful environmental value?
+
+Do not make visitors search through the website for these answers.
+
+### 10. Quality expectation
+
+The result should resemble a polished climate-tech product presentation, not a generic SaaS landing page.
+
+Use strong editorial composition, authentic photography, clear information hierarchy, purposeful diagrams and concise but intelligent explanations.
+
+Avoid:
+- Walls of text.
+- Repetitive cards.
+- Excessive generic marketing claims.
+- Invented impact achievements.
+- Decorative visuals that communicate nothing.
+- Fake live statistics.
+- Unnecessary animations.
+
+Preserve the existing DrainWatch identity, colours, typography, components and design culture.
+
+**Final acceptance criterion:** A person who has never seen DrainWatch before should be able to understand and explain the complete product after exploring only the public landing page. The landing page should pitch the problem, demonstrate the solution and explain the complete workflow without requiring an in-app demonstration.
