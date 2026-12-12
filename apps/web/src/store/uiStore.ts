@@ -11,7 +11,11 @@ interface UIState {
   setMobileNavOpen: (open: boolean) => void;
   setIncidentFilters: (filters: Partial<WorkspaceFilters>) => void;
   resetIncidentFilters: () => void;
+  toasts: Toast[];
+  addToast: (toast: Omit<Toast, 'id'>) => void;
+  removeToast: (id: number) => void;
 }
+export interface Toast { id: number; tone: 'success' | 'error' | 'info'; message: string; }
 const emptyFilters: WorkspaceFilters = {
   query: '',
   status: 'All',
@@ -27,4 +31,7 @@ export const useUIStore = create<UIState>((set) => ({
       incidentFilters: { ...state.incidentFilters, ...filters },
     })),
   resetIncidentFilters: () => set({ incidentFilters: emptyFilters }),
+  toasts: [],
+  addToast: (toast) => { const id = Date.now() + Math.random(); set((state) => ({ toasts: [...state.toasts, { ...toast, id }] })); window.setTimeout(() => useUIStore.getState().removeToast(id), 4500); },
+  removeToast: (id) => set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
 }));

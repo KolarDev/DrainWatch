@@ -6,10 +6,12 @@ import { ErrorNotice, SuccessNotice } from '../components/ui/PageStates';
 import { TextField } from '../components/ui/TextField';
 import { authApi } from '../services/authApi';
 import { errorMessage } from '../utils/errors';
+import { useUIStore } from '../store/uiStore';
 
 export function ResidentRegistrationPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const addToast = useUIStore((state) => state.addToast);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -22,6 +24,7 @@ export function ResidentRegistrationPage() {
         password: String(data.get('password')),
       });
       setSuccess('Your account is ready. Sign in to continue.');
+      addToast({ tone: 'success', message: 'Account created successfully.' });
       form.reset();
     } catch (err) {
       setError(errorMessage(err));

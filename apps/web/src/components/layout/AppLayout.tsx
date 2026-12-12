@@ -3,22 +3,26 @@ import { Brand } from './Brand';
 import { useAuthStore } from '../../store/authStore';
 import { useUIStore } from '../../store/uiStore';
 import { NotificationBell } from '../features/NotificationBell';
+import { ToastViewport } from '../ui/ToastViewport';
 
 export function AppLayout() {
   const user = useAuthStore((state) => state.user);
   const clearSession = useAuthStore((state) => state.clearSession);
   const open = useUIStore((state) => state.mobileNavOpen);
   const setOpen = useUIStore((state) => state.setMobileNavOpen);
+  const addToast = useUIStore((state) => state.addToast);
   const navigate = useNavigate();
   const signOut = () => {
     void import('../../services/authApi').then(({ authApi }) => authApi.logout()).catch(() => undefined);
     clearSession();
     setOpen(false);
     navigate('/');
+    addToast({ tone: 'success', message: 'You have been signed out.' });
   };
   const close = () => setOpen(false);
   return (
     <>
+      <ToastViewport />
       <header className="site-header">
         <div className="header-inner">
           <Brand />

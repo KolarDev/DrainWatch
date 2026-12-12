@@ -8,6 +8,7 @@ import { TextAreaField, TextField } from '../components/ui/TextField';
 import { ErrorNotice } from '../components/ui/PageStates';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { LocationPicker } from '../components/features/LocationPicker';
+import { useUIStore } from '../store/uiStore';
 
 export function ReportPage() {
   const user = useAuthStore((state) => state.user);
@@ -18,6 +19,7 @@ export function ReportPage() {
     longitude: '3.3792',
   });
   const navigate = useNavigate();
+  const addToast = useUIStore((state) => state.addToast);
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'Resident')
     return (
@@ -82,6 +84,7 @@ export function ReportPage() {
       navigate('/workspace', {
         state: { notice: 'Your report was submitted for coordinator review.' },
       });
+      addToast({ tone: 'success', message: 'Your report was submitted for review.' });
     } catch (err) {
       setError(errorMessage(err));
     }

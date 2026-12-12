@@ -63,17 +63,24 @@ export function HomePage() {
               </div>
               <span className="live-dot">LIVE DATA</span>
             </div>
-            {incidents.isLoading ? (
-              <LoadingState label="Loading community map…" />
-            ) : incidents.isError ? (
-              <ErrorNotice>Community map is unavailable. {incidents.error.message}</ErrorNotice>
-            ) : (
-              <OSMMap
-                incidents={reports}
-                opportunities={(opportunities.data || []).filter((item) =>
-                  ['Published', 'Completed'].includes(item.status),
-                )}
-              />
+            <OSMMap
+              incidents={reports}
+              opportunities={(opportunities.data || []).filter((item) =>
+                ['Published', 'Completed'].includes(item.status),
+              )}
+            />
+            {(incidents.isLoading || opportunities.isLoading) && (
+              <LoadingState label="Loading community activity…" />
+            )}
+            {incidents.isError && (
+              <ErrorNotice>
+                Incident markers are unavailable. The base map is still available.
+              </ErrorNotice>
+            )}
+            {opportunities.isError && (
+              <ErrorNotice>
+                Recovery markers are unavailable. The base map is still available.
+              </ErrorNotice>
             )}
             <div className="hero-map-stats">
               <span>

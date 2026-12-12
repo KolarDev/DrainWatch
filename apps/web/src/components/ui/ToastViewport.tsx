@@ -1,0 +1,2 @@
+import { useUIStore } from '../../store/uiStore';
+export function ToastViewport() { const toasts = useUIStore((state) => state.toasts); const remove = useUIStore((state) => state.removeToast); return <div className="toast-viewport" aria-live="polite">{toasts.map((toast) => <div className={`toast toast-${toast.tone}`} key={toast.id}><span>{toast.message}</span><button type="button" aria-label="Dismiss notification" onClick={() => remove(toast.id)}>×</button></div>)}</div>; }
