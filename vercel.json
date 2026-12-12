@@ -1,6 +1,6 @@
 {
-  "buildCommand": "npm run build --workspace=@drainwatch/web",
+  "buildCommand": "npm run build",
   "installCommand": "npm ci",
-  "outputDirectory": "apps/web/dist",
+  "outputDirectory": "dist",
   "framework": "vite"
 }

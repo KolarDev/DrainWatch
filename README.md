@@ -90,7 +90,7 @@ The application includes routes for the landing page, sign-in, resident and agen
 Create a Render Web Service from the repository, or use the included `render.yaml` blueprint. Keep the service root at the repository root so npm workspaces resolve correctly. Render uses the following commands:
 
 ```text
-Build: npm ci && npm run prisma:generate --workspace=@drainwatch/api && npm run build --workspace=@drainwatch/api
+Build: npm install && npm run prisma:generate --workspace=@drainwatch/api && npm run build --workspace=@drainwatch/api
 Start: npm run start --workspace=@drainwatch/api
 Health check: /api/health
 ```
