@@ -63,7 +63,7 @@ export function HomePage() {
               </div>
               <span className="live-dot">LIVE DATA</span>
             </div>
-            {incidents.isLoading || opportunities.isLoading ? (
+            {incidents.isLoading ? (
               <LoadingState label="Loading community map…" />
             ) : incidents.isError ? (
               <ErrorNotice>Community map is unavailable. {incidents.error.message}</ErrorNotice>
