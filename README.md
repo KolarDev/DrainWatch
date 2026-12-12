@@ -85,6 +85,19 @@ packages/shared/   # Shared validation and domain constants
 
 The application includes routes for the landing page, sign-in, resident and agency registration, incident reporting, workspace, impact, and report and recovery opportunity details. Role-restricted screens use the session role to control access.
 
+### Development demo accounts
+
+The seed creates realistic development-only accounts. Do not use these credentials in production.
+
+```text
+Resident:    resident@drainwatch.demo / ResidentPass123!
+Agency 1:    agency.one@drainwatch.demo / AgencyPass123!
+Agency 2:    agency.two@drainwatch.demo / AgencyPass123!
+Pending:     agency.pending@drainwatch.demo / AgencyPass123!
+Coordinator: coordinator@drainwatch.demo / CoordinatorPass123!
+Admin:       admin@drainwatch.demo / AdminPass123!
+```
+
 ## Deploy the API to Render
 
 Create a Render Web Service from the repository, or use the included `render.yaml` blueprint. Keep the service root at the repository root so npm workspaces resolve correctly. Render uses the following commands:

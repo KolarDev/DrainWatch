@@ -1,181 +1,202 @@
-## CRITICAL: The Landing Page Must Pitch and Demonstrate the Entire Product
+# DrainWatch — Landing Page Storytelling & Application UI Completion
 
-The landing page is not merely a marketing homepage. It must function as a complete visual product presentation for DrainWatch.
+Read `agent.md` and inspect the existing codebase before making changes. This is an improvement to the existing DrainWatch application, not a request to rebuild it.
 
-Assume a hackathon judge, potential partner, environmental organisation or investor visits the website without anyone explaining the product.
+The goal is to make DrainWatch visually compelling, easy to understand, and presentation-ready for the buildathon, even where some backend functionality is not yet implemented.
 
-By the time they finish scrolling, they should understand the problem, the solution, the workflow, the stakeholders, the recovery model and the expected impact without needing to log in or visit the application's internal dashboards.
+## 1. Public Landing Page: Make It Explain and Sell the Product
 
-### 1. Tell a complete visual story
+The current landing page does not explain DrainWatch's purpose and operation sufficiently. Improve it substantially.
 
-Do not create a page consisting of many generic text sections, headings and cards.
+The landing page should function as a complete product presentation. Someone should understand the problem, the solution, the people involved, the workflow, and the expected environmental impact without needing to log in or explore the application.
 
-Use a deliberate combination of:
-- Authentic real-world photographs.
-- Visual diagrams.
-- Process illustrations.
-- Before-and-after comparisons.
-- Infographics.
-- Annotated interface-style mockups.
-- Workflow visualisations.
-- Statistics and explanatory captions.
-- Clear visual relationships between each stage.
+### Use REAL photographs
 
-Every major section should communicate something visually, not just through paragraphs.
+Find and incorporate genuine photographs relevant to the problems DrainWatch addresses.
 
-### 2. Demonstrate how DrainWatch actually works
+Prioritise:
+- Nigeria and other African communities.
+- Blocked drainage systems.
+- Flooded streets and communities.
+- Improper waste disposal and overflowing dumpsites.
+- Community cleanup activities.
+- Waste sorting, recycling and material recovery.
+- Clean drainage systems and restored environments.
 
-Create a dedicated visual product walkthrough showing the complete lifecycle:
+Use real photographs from reputable sources such as Unsplash, Pexels, Wikimedia Commons and credible environmental organisations.
 
-**REPORT → VERIFY → CONNECT → RECOVER → RESTORE**
+**Do not use AI-generated images, generic gradients as substitutes for photographs, emoji illustrations, or meaningless stock illustrations.**
 
-Explain each stage with a combination of real photography, custom diagrams and illustrative interface mockups.
+Download and store suitable images locally in the frontend's public assets where licensing permits. Use appropriate image credits/attributions where required. Images must load reliably and have meaningful alt text.
 
-For example:
+Do not simply place photographs between paragraphs. Use them to communicate the problem and demonstrate the solution visually.
 
-**REPORT**
-Show a resident encountering a blocked drainage channel, taking a photograph and submitting an environmental report with its location.
+### Build a compelling visual narrative
 
-**VERIFY**
-Show a coordinator reviewing the report, examining the evidence and verifying the incident.
+The page should explain these things clearly:
 
-**CONNECT**
-Show how an eligible verified incident becomes a recovery opportunity that approved agencies can discover.
+**A. The problem**
 
-**RECOVER**
-Show a recycling or cleanup agency accepting the opportunity, organising cleanup and documenting recovered materials.
+Show the actual environmental problems DrainWatch addresses. Explain how blocked drains, waste accumulation, poor reporting, fragmented cleanup coordination and limited accountability contribute to environmental risks.
 
-**RESTORE**
-Show the coordinator verifying completion and the resulting environmental records being reflected in impact reporting.
+Use documentary photographs, concise explanations and relevant factual statistics.
 
-Make the relationships between the people, actions and information clear.
+**B. Why the current approach is insufficient**
 
-### 3. Explain the different stakeholders
+Visually explain the gaps between residents reporting problems, authorities identifying them, cleanup organisations responding and recyclable materials being recovered.
 
-Use a visual section to introduce the four main stakeholder groups:
+Show how fragmented communication and poor follow-up can leave environmental problems unresolved.
 
-- Residents: report problems and follow their reports.
-- Environmental coordinators: verify reports, organise responses and confirm completed work.
-- Recycling agencies: discover opportunities, accept assignments and recover materials.
-- Cleanup organisations: participate in environmental restoration and document their activities.
+**C. The DrainWatch solution**
 
-Explain what each stakeholder contributes and what they gain from participating.
+Explain DrainWatch as a community-powered environmental intelligence and waste recovery platform.
 
-### 4. Visually explain the circular economy
+Make it clear that it connects:
+- Residents who identify and report problems.
+- Environmental coordinators who review and verify incidents.
+- Approved recycling agencies and cleanup organisations that carry out recovery activities.
 
-This is a major differentiator of DrainWatch.
+**D. How DrainWatch works**
 
-Make it clear that the platform does not stop at reporting pollution or organising cleanup.
+Create a visually engaging, connected explanation of the complete workflow:
 
-Explain the transformation:
+1. REPORT — A resident reports an environmental problem, provides a description, location and supporting photograph.
+2. VERIFY — A coordinator reviews the report and verifies the incident.
+3. CONNECT — Eligible verified incidents become recovery opportunities for approved agencies.
+4. RECOVER — An agency accepts an opportunity, carries out cleanup and records recovered materials with evidence.
+5. RESTORE — A coordinator verifies the completed work, allowing confirmed recovery and environmental impact to be recorded.
 
-Environmental waste → Identification → Collection → Sorting → Material recovery → Reuse or recycling.
+Use real photographs where appropriate, custom diagrams, process illustrations and visual transitions. Do not make this another row of generic cards containing only text.
 
-Use real photographs of waste collection, sorting and recycling to explain this process.
+**E. Explain the different participants**
 
-Show how environmental response and waste recovery become connected through DrainWatch.
+Show what each participant does and why the platform is useful to them:
+- Residents.
+- Environmental coordinators.
+- Recycling agencies.
+- Cleanup organisations.
 
-### 5. Include a visual problem-versus-solution comparison
+**F. Explain the circular economy**
 
-Create an impactful section comparing the disconnected traditional approach with the coordinated DrainWatch approach.
+Show the journey from environmental waste to recovered resources:
 
-Traditional approach:
-- Problems are reported informally.
-- Reports are difficult to track.
-- Environmental response is fragmented.
-- Cleanup opportunities are disconnected from recycling organisations.
-- Recovered materials and environmental outcomes are poorly documented.
+Environmental problem → Identification → Collection → Sorting → Material recovery → Reuse or recycling.
 
-DrainWatch:
-- Structured community reporting.
-- Verified environmental incidents.
-- Coordinated response.
-- Connected recovery opportunities.
-- Documented cleanup and verified impact.
+Explain why recovering recyclable materials is important rather than treating every cleanup as simply waste removal.
 
-Make this comparison visual and immediately understandable.
+**G. Explain accountability and measurable impact**
 
-### 6. Show product concepts without requiring live application access
+Explain how reports, verification, assignments, cleanup evidence and recovered-material records create a traceable process.
 
-You may create static, locally rendered product-interface demonstrations to explain how DrainWatch works.
+Clearly distinguish reported incidents, verified incidents, completed cleanups and verified recovered materials.
 
-Examples:
-- An incident reporting interface mockup.
-- A coordinator verification workflow.
-- A recovery opportunity preview.
-- An agency assignment interface.
-- A cleanup completion and recovered-material record.
-- An environmental impact dashboard concept.
+Use factual contextual statistics only when supported by credible sources. Do not present external statistics as DrainWatch achievements. Do not invent platform usage, users, completed cleanups or recovered waste figures.
 
-These are explanatory visual demonstrations, not live application features.
+### Visual product demonstrations
 
-Do not create fake interactive functionality or pretend that static mockups are connected to the backend.
+The landing page should also demonstrate what using DrainWatch looks like.
 
-Use the actual application's existing design language so the demonstrations resemble the real product.
+Create polished, static product illustrations or locally rendered UI mockups inspired by the existing application's actual design system.
 
-### 7. Use meaningful visual storytelling
+Show examples of:
+- A resident submitting an environmental report.
+- A coordinator reviewing and verifying an incident.
+- An agency discovering and accepting a recovery opportunity.
+- An agency submitting cleanup evidence and recovered-material quantities.
+- A coordinator verifying completed work.
+- An impact dashboard showing how verified information is organised.
 
-Use real photographs for real-world environmental conditions and activities.
+These are explanatory demonstrations, not live application components. Use clearly labelled illustrative/sample information.
 
-Use custom diagrams and UI illustrations for product workflows and system explanations.
+Maintain the existing DrainWatch branding, colours, typography, spacing, buttons, visual language and responsive behaviour.
 
-Do not use AI-generated images as substitutes for real documentary photographs.
+The final page should feel like a professionally designed product presentation, not a generic marketing template or a collection of text sections.
 
-Do not use generic stock photographs that have no meaningful relationship to the section.
+## 2. Absolutely No Live Backend Dependencies on the Landing Page
 
-Prefer Nigerian and African environmental contexts wherever credible photographs are available.
+The public landing page must work independently of the backend.
 
-### 8. Landing page must be completely independent
+- Remove the live interactive map from the landing page.
+- Do not initialise Leaflet or load map tiles there.
+- Do not call any backend endpoint.
+- Do not fetch live incidents, opportunities, agencies or impact statistics.
+- Do not make the landing page depend on authentication or database availability.
+- Use static, locally defined explanatory content and verified external facts.
+- Keep the actual interactive map inside the application wherever it is already used.
 
-This requirement is absolute:
+## 3. Main Application: Handle Unimplemented Features Honestly
 
-- No live map.
-- No Leaflet initialization.
-- No map tiles.
-- No API requests.
-- No database queries.
-- No live impact metrics.
-- No backend-dependent content.
-- No hidden requests to application endpoints.
+Inspect the existing frontend and backend to determine which endpoints and features are genuinely implemented.
 
-All landing page content, statistics, explanatory diagrams and demonstrations must be locally defined and rendered.
+Do not assume an endpoint exists because a frontend API service or screen references it.
 
-The landing page must load and communicate the product even if the backend is completely offline.
+### Implemented functionality
 
-Do not remove or break the actual application's internal maps, dashboards or real API integrations.
+For features with genuinely implemented and usable backend endpoints:
+- Continue using the real API.
+- Preserve existing API integrations.
+- Preserve authentication and role-based access controls.
+- Do not replace working functionality with static data.
+- Handle loading, empty and error states properly.
 
-### 9. Make the presentation suitable for a hackathon pitch
+### Unimplemented functionality
 
-The page should answer the questions a judge would naturally ask:
+For features whose backend endpoints are missing, incomplete or not usable:
 
-1. What problem are you solving?
-2. Who experiences this problem?
-3. Why does it matter?
-4. Why are current approaches insufficient?
-5. What exactly does DrainWatch do?
-6. How does the product work?
-7. Who participates in the process?
-8. How does waste recovery happen?
-9. How is impact verified and measured?
-10. Why can this approach create meaningful environmental value?
+**Do not call those endpoints. Do not invent API responses. Do not pretend that the functionality is connected to a working backend.**
 
-Do not make visitors search through the website for these answers.
+Instead, make the relevant UI presentation-ready using local example data or polished placeholder states.
 
-### 10. Quality expectation
+This applies particularly to unfinished functionality such as:
+- In-app notifications.
+- Notification unread counts.
+- Notification history.
+- Other unfinished dashboard widgets.
+- Any incomplete feature discovered during the codebase audit.
 
-The result should resemble a polished climate-tech product presentation, not a generic SaaS landing page.
+For these screens:
+- Use locally defined example data.
+- Give the interface realistic dates, descriptions, statuses and appropriate visual hierarchy.
+- Label sample content as demonstration/example data where necessary.
+- Do not display sample information as actual user activity.
+- Do not create fake API services or fake successful mutations.
+- Do not pretend that marking notifications as read, sending notifications or performing other unfinished actions changes persistent backend state.
 
-Use strong editorial composition, authentic photography, clear information hierarchy, purposeful diagrams and concise but intelligent explanations.
+If an action is not implemented, either make it visibly unavailable with a sensible explanation or provide a non-persistent demonstration interaction that is clearly identified as a preview.
 
-Avoid:
-- Walls of text.
-- Repetitive cards.
-- Excessive generic marketing claims.
-- Invented impact achievements.
-- Decorative visuals that communicate nothing.
-- Fake live statistics.
-- Unnecessary animations.
+For screens without available data, use polished empty states rather than fabricated records.
 
-Preserve the existing DrainWatch identity, colours, typography, components and design culture.
+### Important implementation principle
 
-**Final acceptance criterion:** A person who has never seen DrainWatch before should be able to understand and explain the complete product after exploring only the public landing page. The landing page should pitch the problem, demonstrate the solution and explain the complete workflow without requiring an in-app demonstration.
+Use real backend data wherever the functionality is implemented.
+
+Use local demonstration data only for functionality that is not implemented.
+
+Never mix the two in a way that makes sample data appear to be real production records.
+
+## 4. Preserve the Existing Application
+
+- Do not rebuild the application from scratch.
+- Do not replace the existing design system.
+- Do not remove working screens or features.
+- Do not change the established technology stack.
+- Do not introduce unnecessary dependencies.
+- Keep the public landing page separate from authenticated application functionality.
+- Maintain responsive layouts across desktop, tablet and mobile.
+
+## 5. Final Review and Acceptance Criteria
+
+Before finishing:
+
+1. Review the landing page from top to bottom and ensure it communicates the complete DrainWatch product.
+2. Confirm that genuine photographs are used and load correctly.
+3. Confirm that the page contains meaningful diagrams, visual explanations and product demonstrations, not just paragraphs and cards.
+4. Confirm that the public landing page makes no backend requests and does not load a live map.
+5. Audit all main application API calls against actual implemented backend routes.
+6. Remove calls to unimplemented endpoints.
+7. Replace unfinished feature presentations with clearly labelled local demonstration data or appropriate empty states.
+8. Confirm that existing working features still use their real APIs.
+9. Run frontend and backend type checks and available production builds.
+10. Report which features are connected to real backend endpoints, which use demonstration data, and which remain unavailable.
+
+**The expected result:** A visually impressive DrainWatch product that explains itself through its landing page, demonstrates the complete environmental reporting and recovery process, and presents a polished application without pretending unfinished backend functionality is real.
