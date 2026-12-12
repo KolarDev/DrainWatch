@@ -84,9 +84,9 @@ export function HomePage() {
               </span>
               <span>
                 <strong>
-                  {impact.data?.recoveredMaterials
+                  {(impact.data?.recoveredMaterials ?? [])
                     .reduce((sum, item) => sum + item.quantity, 0)
-                    .toLocaleString() ?? '—'}
+                    .toLocaleString()}
                 </strong>
                 units recovered
               </span>

@@ -14,6 +14,7 @@ import { ReportDetailPage, OpportunityDetailPage } from '../pages/DetailPages';
 import '../styles/index.css';
 import { useEffect } from 'react';
 import { authApi } from '../services/authApi';
+import { AppErrorBoundary } from '../components/ui/AppErrorBoundary';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -49,7 +50,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          <Route element={<AppLayout />}>
+          <Route element={<AppErrorBoundary><AppLayout /></AppErrorBoundary>}>
             <Route index element={<HomePage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<ResidentRegistrationPage />} />
