@@ -12,6 +12,7 @@
     "test": "npm run test --workspace=@drainwatch/api",
     "db:generate": "npm run prisma:generate --workspace=@drainwatch/api",
     "db:migrate": "npm run prisma:migrate --workspace=@drainwatch/api",
+    "db:migrate:deploy": "npm run prisma:migrate:deploy --workspace=@drainwatch/api",
     "db:seed": "npm run prisma:seed --workspace=@drainwatch/api"
   },
   "engines": { "node": "22.x" }

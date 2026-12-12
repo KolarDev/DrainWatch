@@ -95,4 +95,6 @@ Start: npm run start --workspace=@drainwatch/api
 Health check: /api/health
 ```
 
+Create the first migration against the development database with `npm run prisma:migrate --workspace=@drainwatch/api -- --name init`, commit `apps/api/prisma/migrations`, then Render applies committed migrations during each build with `npm run db:migrate:deploy`. Never use `prisma migrate dev` on Render.
+
 Set `DATABASE_URL`, `BETTER_AUTH_URL` to the Render API URL, `WEB_ORIGIN` to the Vercel frontend URL, and `WEB_ORIGINS` to a comma-separated list of every permitted frontend origin. Set the R2 variables only on the API service. The API trusts Render's single reverse proxy hop and uses credentialed, allowlisted CORS for Better Auth cookies.

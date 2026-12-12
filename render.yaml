@@ -3,7 +3,7 @@ services:
     name: drainwatch-api
     runtime: node
     rootDir: .
-    buildCommand: npm install --include=dev && npm run prisma:generate --workspace=@drainwatch/api && npm run build --workspace=@drainwatch/api
+    buildCommand: npm install --include=dev && npm run prisma:migrate:deploy --workspace=@drainwatch/api && npm run prisma:generate --workspace=@drainwatch/api && npm run build --workspace=@drainwatch/api
     startCommand: npm run start --workspace=@drainwatch/api
     healthCheckPath: /api/health
     envVars:
