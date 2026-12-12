@@ -18,7 +18,6 @@ export function ResidentRegistrationPage() {
     const data = new FormData(form);
     try {
       await authApi.registerResident({
-        name: String(data.get('name')),
         email: String(data.get('email')),
         password: String(data.get('password')),
       });
@@ -40,7 +39,6 @@ export function ResidentRegistrationPage() {
       {error && <ErrorNotice>{error}</ErrorNotice>}
       {success && <SuccessNotice>{success}</SuccessNotice>}
       <form className="form-stack" onSubmit={submit}>
-        <TextField label="Your name" name="name" autoComplete="name" required />
         <TextField label="Email address" name="email" type="email" autoComplete="email" required />
         <TextField
           label="Password"

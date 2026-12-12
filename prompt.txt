@@ -1,98 +1,167 @@
-# DrainWatch Map Implementation
+# DrainWatch — Complete Remaining Application Features
 
-Read `agent.md` and inspect the existing frontend and backend before making changes.
+Read the root `agent.md` and inspect the current codebase before making changes.
 
-Implement the complete DrainWatch mapping feature using the following confirmed product decisions:
+The core backend endpoints, frontend integration and map implementation have already been worked on. This phase focuses on completing authentication UX, uploads and notifications.
 
-## Product decisions
+Do not rebuild existing functionality. Preserve the current architecture, frontend design and working integrations.
 
-1. The map is public. Anyone can explore it without authentication.
-2. Public incident locations must be approximate. Exact coordinates must never be exposed through public endpoints.
-3. Environmental hotspots must be supported.
-4. Use the existing React + Leaflet stack with OpenStreetMap tiles. Do not introduce Google Maps or another mapping library.
-5. Keep the map provider configurable.
+## 1. Authentication and sessions
 
-## 1. Map functionality
+Complete the Better Auth integration.
 
-Implement a reusable interactive map with these independently selectable layers:
+**Signup**
+- Keep registration extremely simple.
+- Require only email and password.
+- Do not request names, phone numbers or additional profile information during signup.
+- Every public signup must receive the `RESIDENT` role by default.
+- Never allow public users to register as ADMIN or COORDINATOR.
+- Keep email uniqueness enforced.
+- Do not introduce a password recovery or reset workflow.
 
-- Verified environmental incidents.
-- Published recovery opportunities.
-- Ongoing and verified completed cleanups.
-- Environmental hotspots.
+**Login**
+- Support email and password.
+- Display useful validation and authentication errors.
+- Ensure successful login updates the frontend authentication state.
 
-Support marker selection, popups/details, map legend, category filters, status filters, map bounds filtering, zoom controls and current-location functionality.
+**Session hydration**
+- On application startup or page refresh, retrieve the current Better Auth session.
+- Restore the authenticated user and role.
+- Prevent protected pages from rendering incorrectly while session hydration is in progress.
+- Handle expired or invalid sessions gracefully.
+- Ensure role-based navigation reflects the authenticated user's actual role.
 
-Use browser geolocation when the user grants permission. Allow manual pin placement and correction when submitting an incident. GPS must not be mandatory.
+**Logout**
+- Implement a functional logout action.
+- Call Better Auth's sign-out endpoint.
+- Clear frontend authentication state and cached user-specific data.
+- Redirect the user appropriately.
+- Ensure protected routes cannot remain accessible after logout.
 
-## 2. Location privacy
+Remove unnecessary signup fields and obsolete authentication flows.
 
-Maintain exact coordinates internally.
+## 2. Cloudflare R2 file uploads
 
-- Residents can access their own exact report locations.
-- Authorised coordinators can access exact locations.
-- Agencies can access operational coordinates only when authorised for their assignments.
-- Public endpoints must return approximate coordinates only.
-- Public map details must not expose private user or agency information.
-- Pending and rejected incidents must not appear on the public map.
-- Public detail pages must also use approximate coordinates.
+Cloudflare R2 has already been configured by the project owner.
 
-Never rely on frontend hiding to enforce location privacy. Enforce it in API response serialization.
+Implement a clean, production-conscious upload service using R2's S3-compatible API.
 
-## 3. Environmental hotspots
+Requirements:
 
-Implement an initial geographic clustering approach without requiring PostGIS.
+- Use the AWS S3 SDK compatible with Cloudflare R2.
+- Read credentials and configuration from backend environment variables.
+- Never expose R2 secret credentials to the frontend.
+- All uploaded object keys MUST begin with `drainwatch/`.
+- Organise files into sensible subfolders, such as:
+  - `drainwatch/incidents/`
+  - `drainwatch/evidence/`
+  - `drainwatch/profiles/`
+- Generate unique object names. Do not rely on user-provided filenames for object keys.
+- Validate MIME types, file extensions and file sizes on the backend.
+- Support the image formats required by incident reports and cleanup evidence.
+- Use presigned uploads where appropriate to avoid unnecessarily routing large files through the Express server.
+- Validate upload requests and ownership.
+- Save the resulting file URL or object key in the relevant database records.
+- Handle failed uploads, expired upload URLs and incomplete submissions gracefully.
+- Do not claim an upload succeeded until the relevant upload confirmation has been received.
 
-Initial configurable rules:
-- Consider verified incidents from the preceding 30 days.
-- Group incidents within approximately 250 metres.
-- Require at least three incidents to qualify as a hotspot.
-- Calculate an approximate centre and severity from incident frequency and categories.
-- Do not expose individual incident coordinates through hotspot responses.
+Use the appropriate R2 configuration:
+- Account ID or configured R2 endpoint.
+- Access key ID.
+- Secret access key.
+- Bucket name.
+- Public URL or custom domain if configured.
 
-Keep the algorithm isolated so we can replace it with PostGIS later.
+If any R2 environment value is missing, provide a clear configuration error. Do not invent credentials or hardcode values.
 
-## 4. Backend endpoints
+The upload implementation should be reusable across incident photos, cleanup evidence and other supported image uploads.
 
-Implement and integrate:
+## 3. In-app notifications
 
-- `GET /api/map/incidents`
-- `GET /api/map/opportunities`
-- `GET /api/map/cleanups`
-- `GET /api/map/hotspots`
-- `GET /api/map/overview`
-- `GET /api/map/coordinator`
-- `GET /api/map/agency`
+Implement the notification functionality required by the existing product workflow.
 
-Support map bounds, relevant filters, pagination where appropriate and role-based access.
+Notifications should cover relevant events, including:
 
-Reuse existing incident, opportunity, assignment and cleanup data. Do not create duplicate data models just for the map.
+- Resident incident submission and status changes.
+- Coordinator verification or rejection.
+- Agency approval or rejection.
+- New recovery opportunities relevant to agencies.
+- Agency acceptance and assignment updates.
+- Cleanup completion submissions.
+- Coordinator verification or rejection of cleanup completion.
 
-## 5. Frontend integration
+Implement:
+- Notification database model if one does not already exist.
+- Notification creation through relevant backend workflows.
+- Authenticated notification listing.
+- Unread notification count.
+- Mark one notification as read.
+- Mark all notifications as read.
+- Appropriate frontend notification UI.
 
-Inspect the existing map implementation and repair or extend it rather than rebuilding the frontend.
+Users must only access their own notifications.
 
-- Connect all map layers to real API data.
+Avoid sending email or SMS notifications in this phase.
+
+## 4. Frontend integration
+
+Connect the existing UI to these implementations.
+
+- Simplify signup to email and password.
+- Finish login and session hydration.
+- Add functional logout to the appropriate navigation/dashboard interfaces.
+- Connect incident photo uploads to R2.
+- Connect cleanup evidence uploads to R2.
+- Display upload progress and useful error messages.
+- Add notification indicators and notification listing.
 - Add loading, empty and error states.
-- Add responsive desktop and mobile layouts.
-- Make marker styles distinguish environmental categories and activity types.
-- Add hotspot visualisation.
-- Add current-location and manual location selection.
-- Connect incident reporting forms to the map.
-- Reuse the map component in public, coordinator and agency views where appropriate.
 
-## 6. Validation
+Preserve the existing UI design and responsive behaviour.
 
-Test:
-- Public map only returns verified, privacy-safe information.
-- Exact coordinates are not exposed publicly.
-- Coordinator and agency access restrictions work.
-- Map filters and geographic bounds work.
-- Hotspot clustering works with multiple nearby incidents.
-- Markers update when reports, opportunities and cleanup statuses change.
+## 5. Code quality and security review
 
-Do not spend this phase troubleshooting Docker or PostgreSQL availability. Implement and validate everything possible independently.
+Review the implementation rather than merely adding code.
 
-Preserve existing functionality and styling. Do not replace real integrations with mock data.
+Check:
+- Better Auth integration and session handling.
+- Role assignment and privilege escalation prevention.
+- Protected backend routes.
+- R2 credential security.
+- Upload validation and access permissions.
+- Unique object naming and the mandatory `drainwatch/` prefix.
+- Notification ownership and access control.
+- Error handling and frontend state consistency.
+- Duplicate or unnecessary code.
 
-At completion, report implemented endpoints, map components, privacy controls, hotspot algorithm, tests and anything still blocked by database availability.
+Keep the existing Express, Better Auth, Prisma and React architecture. Avoid unnecessary abstractions.
+
+## 6. Testing and final report
+
+Run available TypeScript checks, builds and tests.
+
+Test the following where possible:
+- Signup using only email and password.
+- Login and session restoration after refresh.
+- Logout and protected-route access after logout.
+- Public registration cannot grant privileged roles.
+- R2 upload configuration and upload flow.
+- Every uploaded object key starts with `drainwatch/`.
+- Invalid file types and oversized files are rejected.
+- Users cannot access other users' notifications.
+- Notification creation and read operations work.
+
+Do not implement seed accounts. Do not spend this phase troubleshooting Docker or PostgreSQL availability.
+
+If database availability blocks runtime testing, still complete the code and report precisely what remains unverified.
+
+At completion, provide:
+1. Authentication changes.
+2. Signup and logout behaviour.
+3. R2 upload architecture and folder structure.
+4. Required R2 environment variables.
+5. Notification endpoints and frontend integration.
+6. Files changed.
+7. Tests and checks performed.
+8. Remaining blockers.
+
+The objective is a simple, functional authentication experience, reliable R2 uploads and working in-app notifications without unnecessary features.

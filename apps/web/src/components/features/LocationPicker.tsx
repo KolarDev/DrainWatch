@@ -1,0 +1,5 @@
+import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet';
+import type { LatLng } from 'leaflet';
+
+function ClickTarget({ onChange }: { onChange: (point: [number, number]) => void }) { useMapEvents({ click(event) { onChange([event.latlng.lat, event.latlng.lng]); } }); return null; }
+export function LocationPicker({ latitude, longitude, onChange }: { latitude: number; longitude: number; onChange: (point: [number, number]) => void }) { const position: [number, number] = [latitude, longitude]; return <div className="location-picker"><MapContainer center={position} zoom={15} className="location-map"><TileLayer attribution="&copy; OpenStreetMap contributors" url={import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'} /><ClickTarget onChange={onChange} /><Marker position={position} draggable eventHandlers={{ dragend(event) { const marker = event.target as { getLatLng: () => LatLng }; const point = marker.getLatLng(); onChange([point.lat, point.lng]); } }} /></MapContainer><small>Click the map or drag the marker to correct the exact incident location.</small></div>; }

@@ -12,6 +12,8 @@ import { WorkspacePage } from '../pages/WorkspacePage';
 import { ImpactPage } from '../pages/ImpactPage';
 import { ReportDetailPage, OpportunityDetailPage } from '../pages/DetailPages';
 import '../styles/index.css';
+import { useEffect } from 'react';
+import { authApi } from '../services/authApi';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,6 +22,8 @@ const queryClient = new QueryClient({
 });
 function Protected({ children, roles }: { children: ReactNode; roles?: string[] }) {
   const user = useAuthStore((state) => state.user);
+  const hydrated = useAuthStore((state) => state.hydrated);
+  if (!hydrated) return null;
   if (!user) return <Navigate to="/login" replace />;
   if (roles && !roles.includes(user.role)) return <Navigate to="/workspace" replace />;
   return children;
@@ -37,6 +41,10 @@ function NotFound() {
 }
 
 export function App() {
+  const setSession = useAuthStore((state) => state.setSession);
+  const clearSession = useAuthStore((state) => state.clearSession);
+  const setHydrated = useAuthStore((state) => state.setHydrated);
+  useEffect(() => { authApi.session().then((result) => { if (result.user) setSession('', result.user); else clearSession(); }).catch(() => clearSession()).finally(() => setHydrated(true)); }, [clearSession, setHydrated, setSession]);
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>

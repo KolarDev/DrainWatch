@@ -68,6 +68,7 @@ model User {
   agency        Agency?
   histories     IncidentStatusHistory[]
   verified      RecoveryOpportunity[] @relation("Verifier")
+  notifications Notification[]
 }
 model Session {
   id String @id
@@ -107,6 +108,17 @@ model Verification {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([identifier])
+}
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  type      String
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, readAt, createdAt])
 }
 model Agency {
   id Int @id @default(autoincrement())

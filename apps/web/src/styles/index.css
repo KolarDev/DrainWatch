@@ -339,6 +339,18 @@ h3,
 .leaflet-container { z-index: 0; font: inherit; }
 .map-legend { display: flex; gap: 16px; padding: 8px 11px; color: #66746a; font-size: 11px; }
 .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.map-location-button { border: 1px solid #dce4dd; border-radius: 6px; padding: 5px 8px; background: white; color: #46584e; font-size: 10px; cursor: pointer; }
+.dot-hotspot { background: #c65b52 !important; }
+.notification-menu { position: relative; }
+.notification-menu summary { cursor: pointer; list-style: none; color: var(--ink); padding: 8px; }
+.notification-menu summary b { color: #c65b52; }
+.notification-panel { position: absolute; right: 0; top: 40px; z-index: 10; width: 290px; max-height: 360px; overflow: auto; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px #143e3220; }
+.notification-panel button { border: 0; background: transparent; cursor: pointer; }
+.notification-item { display: grid; gap: 3px; width: 100%; padding: 10px 6px; text-align: left; border-top: 1px solid var(--line) !important; }
+.notification-item span { color: #68756d; font-size: 12px; }
+.notification-item.is-unread { background: #f2f8f1; }
+.location-map { width: 100%; height: 220px; border-radius: 8px; margin-bottom: 7px; }
+.location-picker small { display: block; margin-bottom: 10px; }
 .map-list {
   max-height: 175px;
   overflow: auto;

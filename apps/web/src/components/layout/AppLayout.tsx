@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Brand } from './Brand';
 import { useAuthStore } from '../../store/authStore';
 import { useUIStore } from '../../store/uiStore';
+import { NotificationBell } from '../features/NotificationBell';
 
 export function AppLayout() {
   const user = useAuthStore((state) => state.user);
@@ -10,6 +11,7 @@ export function AppLayout() {
   const setOpen = useUIStore((state) => state.setMobileNavOpen);
   const navigate = useNavigate();
   const signOut = () => {
+    void import('../../services/authApi').then(({ authApi }) => authApi.logout()).catch(() => undefined);
     clearSession();
     setOpen(false);
     navigate('/');
@@ -37,6 +39,7 @@ export function AppLayout() {
             </NavLink>
             {user ? (
               <>
+                <NotificationBell />
                 <NavLink onClick={close} className="nav-workspace" to="/workspace">
                   {user.role === 'Resident' ? 'My reports' : 'Workspace'}
                 </NavLink>

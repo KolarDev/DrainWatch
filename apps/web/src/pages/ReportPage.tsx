@@ -2,12 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { incidentApi } from '../services/incidentApi';
 import { useAuthStore } from '../store/authStore';
-import { fileAsDataUrl } from '../utils/images';
 import { errorMessage } from '../utils/errors';
 import { Button } from '../components/ui/Button';
 import { TextAreaField, TextField } from '../components/ui/TextField';
 import { ErrorNotice } from '../components/ui/PageStates';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { LocationPicker } from '../components/features/LocationPicker';
 
 export function ReportPage() {
   const user = useAuthStore((state) => state.user);
@@ -61,7 +61,14 @@ export function ReportPage() {
     const data = new FormData(form);
     try {
       const file = data.get('photo');
-      const imageUrl = file instanceof File && file.size ? await fileAsDataUrl(file) : null;
+      let imageUrl: string | null = null;
+      if (file instanceof File && file.size) {
+        if (!file.type.startsWith('image/') || file.size > 3_500_000) throw new Error('Choose an image smaller than 3.5 MB.');
+        const upload = await incidentApi.presignImage({ fileName: file.name, contentType: file.type, sizeBytes: file.size });
+        const response = await fetch(upload.uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type }, body: file });
+        if (!response.ok) throw new Error('Image upload failed.');
+        imageUrl = upload.publicUrl;
+      }
       await incidentApi.create({
         title: String(data.get('title')),
         description: String(data.get('description')),
@@ -111,6 +118,7 @@ export function ReportPage() {
           </select>
         </div>
         <div className="location-fields">
+          <LocationPicker latitude={Number(coords.latitude)} longitude={Number(coords.longitude)} onChange={([latitude, longitude]) => setCoords({ latitude: latitude.toFixed(6), longitude: longitude.toFixed(6) })} />
           <div className="form-grid">
             <TextField
               label="Latitude"

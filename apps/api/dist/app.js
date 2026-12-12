@@ -1,0 +1,36 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { toNodeHandler } from 'better-auth/node';
+import { auth } from './lib/auth.js';
+import { allowedWebOrigins } from './config/env.js';
+import { healthRouter } from './routes/health.js';
+import { errorHandler } from './middleware/errors.js';
+import { incidentsRouter } from './routes/incidents.js';
+import { agenciesRouter } from './routes/agencies.js';
+import { opportunitiesRouter } from './routes/opportunities.js';
+import { impactRouter } from './routes/impact.js';
+import { mapRouter } from './routes/map.js';
+import { uploadsRouter } from './routes/uploads.js';
+import { notificationsRouter } from './routes/notifications.js';
+export const app = express();
+app.set('trust proxy', 1);
+app.use(helmet());
+app.use((req, res, next) => {
+    const started = Date.now();
+    res.on('finish', () => console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - started}ms`));
+    next();
+});
+app.use(cors({ origin: (origin, callback) => { if (!origin || allowedWebOrigins.includes(origin))
+        return callback(null, true); return callback(new Error('CORS origin is not allowed')); }, credentials: true, methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.all('/api/auth/*splat', toNodeHandler(auth));
+app.use(express.json({ limit: '1mb' }));
+app.use('/api/health', healthRouter);
+app.use('/api/incidents', incidentsRouter);
+app.use('/api/agencies', agenciesRouter);
+app.use('/api/opportunities', opportunitiesRouter);
+app.use('/api/impact', impactRouter);
+app.use('/api/map', mapRouter);
+app.use('/api/uploads', uploadsRouter);
+app.use('/api/notifications', notificationsRouter);
+app.use(errorHandler);

@@ -84,3 +84,15 @@ packages/shared/   # Shared validation and domain constants
 ```
 
 The application includes routes for the landing page, sign-in, resident and agency registration, incident reporting, workspace, impact, and report and recovery opportunity details. Role-restricted screens use the session role to control access.
+
+## Deploy the API to Render
+
+Create a Render Web Service from the repository, or use the included `render.yaml` blueprint. Keep the service root at the repository root so pnpm workspaces resolve correctly. Render uses the following commands:
+
+```text
+Build: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @drainwatch/api prisma:generate && pnpm --filter @drainwatch/api build
+Start: pnpm --filter @drainwatch/api start
+Health check: /api/health
+```
+
+Set `DATABASE_URL`, `BETTER_AUTH_URL` to the Render API URL, `WEB_ORIGIN` to the Vercel frontend URL, and `WEB_ORIGINS` to a comma-separated list of every permitted frontend origin. Set the R2 variables only on the API service. The API trusts Render's single reverse proxy hop and uses credentialed, allowlisted CORS for Better Auth cookies.

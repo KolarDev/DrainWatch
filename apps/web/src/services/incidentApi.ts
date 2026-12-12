@@ -11,6 +11,8 @@ export interface CreateIncidentInput {
   imageUrl?: string | null;
 }
 export const incidentApi = {
+  presignImage: async (input: { fileName: string; contentType: string; sizeBytes: number }) =>
+    (await axiosInstance.post<{ uploadUrl: string; publicUrl: string }>('/uploads/presign', input)).data,
   list: async () => (await axiosInstance.get<Incident[]>('/incidents/')).data,
   mine: async () => (await axiosInstance.get<Incident[]>('/incidents/mine')).data,
   create: async (input: CreateIncidentInput) =>
