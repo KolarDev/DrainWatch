@@ -2,6 +2,7 @@
   "name": "@drainwatch/api",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "22.x" },
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
