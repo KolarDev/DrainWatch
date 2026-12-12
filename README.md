@@ -1,6 +1,6 @@
 # DrainWatch
 
-DrainWatch is a community incident reporting and recovery application connecting residents, coordinators, and recovery agencies. The repository is now structured as a pnpm workspace with a React web app, an Express API foundation, and shared validation/types.
+DrainWatch is a community incident reporting and recovery application connecting residents, coordinators, and recovery agencies. The repository is now structured as an npm workspace with a React web app, an Express API foundation, and shared validation/types.
 
 ## Workspace
 
@@ -17,18 +17,18 @@ The API schema and auth foundation are implemented, but business REST modules an
 
 ## Run locally
 
-Install from the repository root with pnpm:
+Install from the repository root with npm:
 
 ```powershell
-pnpm install
+npm install
 Copy-Item apps/api/.env.example apps/api/.env
 Copy-Item apps/web/.env.example apps/web/.env.local
-pnpm dev:web
+npm run dev:web
 ```
 
 For local development, `apps/api/.env` and `apps/web/.env` are provided with safe local defaults. Do not use these values in production. Better Auth uses the API origin and secure session cookies; PostgreSQL must be running at the `DATABASE_URL` before the API can start.
 
-Start PostgreSQL with `docker compose up -d`. Then run `pnpm db:generate`, `pnpm db:migrate`, and `pnpm db:seed`. The database is bound to localhost only and uses the persistent `drainwatch-postgres` volume.
+Start PostgreSQL with `docker compose up -d`. Then run `npm run db:generate`, `npm run db:migrate`, and `npm run db:seed`. The database is bound to localhost only and uses the persistent `drainwatch-postgres` volume.
 
 Open [http://localhost:5173](http://localhost:5173). The frontend can start independently, but sign-in and data-backed workflows need the DrainWatch API to be available.
 
@@ -53,12 +53,12 @@ The shared Axios client attaches the persisted session token to API requests. Au
 Run these from the repository root:
 
 ```powershell
-pnpm dev:web      # Start the web app
-pnpm dev:api      # Start the API
-pnpm build        # Build all workspaces
-pnpm typecheck    # Type-check all workspaces
-pnpm --filter @drainwatch/api prisma:validate
-pnpm --filter @drainwatch/api prisma:migrate
+npm run dev:web   # Start the web app
+npm run dev:api   # Start the API
+npm run build     # Build all workspaces
+npm run typecheck # Type-check all workspaces
+npm run prisma:validate --workspace=@drainwatch/api
+npm run db:migrate
 ```
 
 ## Frontend structure
@@ -87,11 +87,11 @@ The application includes routes for the landing page, sign-in, resident and agen
 
 ## Deploy the API to Render
 
-Create a Render Web Service from the repository, or use the included `render.yaml` blueprint. Keep the service root at the repository root so pnpm workspaces resolve correctly. Render uses the following commands:
+Create a Render Web Service from the repository, or use the included `render.yaml` blueprint. Keep the service root at the repository root so npm workspaces resolve correctly. Render uses the following commands:
 
 ```text
-Build: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @drainwatch/api prisma:generate && pnpm --filter @drainwatch/api build
-Start: pnpm --filter @drainwatch/api start
+Build: npm ci && npm run prisma:generate --workspace=@drainwatch/api && npm run build --workspace=@drainwatch/api
+Start: npm run start --workspace=@drainwatch/api
 Health check: /api/health
 ```
 
